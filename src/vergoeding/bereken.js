@@ -1,4 +1,4 @@
-import { CATEGORIEEN, KM_TARIEF, MAX_KM_PER_DECLARATIE, MAXIMUM_PER_CATEGORIE } from './tarieven.js';
+import { CATEGORIEEN, KM_TARIEF, MAX_KM_PER_DECLARATIE, MAXIMUM_PER_CATEGORIE, GOEDKEURING_DREMPEL } from './tarieven.js';
 
 export class VergoedingFout extends Error {
   constructor(message) {
@@ -34,10 +34,11 @@ export function berekenVergoeding(declaratie) {
   }
   const maximum = MAXIMUM_PER_CATEGORIE[categorie];
   const uitTeKeren = rondAf(maximum === null ? ingediend : Math.min(ingediend, maximum));
+  const vereistGoedkeuring = uitTeKeren > GOEDKEURING_DREMPEL;
 
   return {
     uitTeKeren,
-    opbouw: { categorie, ingediend, maximum, afgetopt: uitTeKeren < ingediend },
+    opbouw: { categorie, ingediend, maximum, afgetopt: uitTeKeren < ingediend, vereistGoedkeuring },
   };
 }
 

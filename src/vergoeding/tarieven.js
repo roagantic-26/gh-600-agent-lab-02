@@ -17,3 +17,6 @@ export const MAXIMUM_PER_CATEGORIE = {
 
 // Zonder bon wordt een declaratie tot en met dit bedrag direct ingediend.
 export const BON_VERPLICHT_BOVEN = 50;
+
+// Goedkeuringsniveau: bedragen boven deze drempel vereisen goedkeuring door manager.
+export const GOEDKEURING_DREMPEL = 250;
