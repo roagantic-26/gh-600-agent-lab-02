@@ -126,6 +126,19 @@ Respons: 201 Created
 - ✋ **Push NIET** naar `main`.
 - ✋ **Log NOOIT** een IBAN, ook niet in objecten of foutmeldingen.
 
+## Agents
+
+Dit project wordt beheerd door vier custom agents:
+
+| Agent | Rol | Instructies |
+|---|---|---|
+| **planner** | Maakt plan en analyseert risico's | docs/agents/planner.md |
+| **implementer** | Implementeert code en tests | docs/agents/implementer.md |
+| **reviewer** | Voert agentreview uit | docs/agents/reviewer.md |
+| **orchestrator** | Coördineert planner → implementer → reviewer | docs/agents/orchestrator.md |
+
+Agents worden toegewezen via GitHub UI. Zet een comment met `@<agentname>` om hen aan te roepen.
+
 ## Handige trefwoorden
 
 Zoeken naar `TODO(#issuenummer)` in src/ zet de linter af. Gebruik die syntax als je TODO's toevoegt.
